@@ -2,9 +2,9 @@
 * fig_2_3_sector.do
 * Section 2.3: Sector
 *   - Figure 3A: Count of <=1 year certs by sector -- undergrad
-*   - Figure 3B: Sector share of <=1 year certs -- undergrad
+*   - Figure 3B: Sector share of <=1 year certs -- undergrad   (= paper Figure 4)
 *   - Figure 3C: Count of graduate certificates by sector
-*   - Figure 3D: Sector share of graduate certificates
+*   - Figure 3D: Sector share of graduate certificates         (= paper Figure 5)
 *
 * Sector categories (based on CONTROL x PREDDEG):
 *   1. Public 4-year    (public, predom. bachelor's or grad)
@@ -16,6 +16,7 @@
 clear all
 set more off
 cd "C:\Users\mohammadif\Documents\certificate_trends"
+capture mkdir "output/editable_figs"
 
 use "data/clean/completions_panel_with_preddeg.dta", clear
 keep if inrange(year, 2000, 2024)
@@ -86,6 +87,7 @@ graph export "output/figures/fig_3A_under1yr_certs_by_sector_undergrad.png", ///
 
 *===============================================================
 * FIGURE 3B: Sector share of under-1-year undergrad certs
+* (= paper Figure 4)
 *===============================================================
 
 use `working', clear
@@ -128,6 +130,8 @@ twoway (line s_pub4yr year, lwidth(medthick) lcolor("31 119 180")) ///
 
 graph export "output/figures/fig_3B_sector_share_under1yr_certs_undergrad.png", ///
     replace width(2100)
+graph export "output/editable_figs/Figure_04_NEW_sector_share_under1yr_undergrad.emf", replace
+graph export "output/editable_figs/Figure_04_NEW_sector_share_under1yr_undergrad.pdf", replace
 
 *===============================================================
 * FIGURE 3C: Count of graduate certificates by sector
@@ -173,6 +177,7 @@ graph export "output/figures/fig_3C_grad_certs_by_sector.png", ///
 
 *===============================================================
 * FIGURE 3D: Sector share of graduate certificates
+* (= paper Figure 5)
 *===============================================================
 
 use `working', clear
@@ -215,5 +220,8 @@ twoway (line s_pub4yr year, lwidth(medthick) lcolor("31 119 180")) ///
 
 graph export "output/figures/fig_3D_sector_share_grad_certs.png", ///
     replace width(2100)
+graph export "output/editable_figs/Figure_05_NEW_sector_share_grad_certs.emf", replace
+graph export "output/editable_figs/Figure_05_NEW_sector_share_grad_certs.pdf", replace
+
 
 display _newline "=== Section 2.3 figures done ==="
